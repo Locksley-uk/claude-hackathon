@@ -47,7 +47,7 @@
   }
 
   // ---------- components ----------
-  const initials = (name) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+  const initials = (name) => name.replace(/^Dr\.?\s+/i, '').split(/[\s.]+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
   const avatar = (u, size = '') => `<span class="avatar ${size}" style="--c:${esc(u.color)}" aria-hidden="true">${esc(initials(u.name))}</span>`;
   function personLink(viewer, u, withAvatar = true) {
     const inner = `${withAvatar ? avatar(u, 'sm') : ''}<span>${esc(u.name)}</span>`;
@@ -56,8 +56,10 @@
 
   function cover(b, size = '') {
     const author = S.user(b.authorId);
-    return `<div class="cover ${size} ${b.section === 'kids' ? 'kids-cover' : ''}" style="--c:${esc(b.color)}">
-      <span class="cover-title">${esc(b.title)}</span><span class="cover-author">${esc(author?.name || '')}</span></div>`;
+    // The drawn cover sits underneath; a cover image, when there is one, covers it.
+    // If the image fails to load it is removed (see the error listener below).
+    return `<div class="cover ${size} ${b.section === 'kids' ? 'kids-cover' : ''}${b.image ? ' has-image' : ''}" style="--c:${esc(b.color)}">
+      <span class="cover-title">${esc(b.title)}</span><span class="cover-author">${esc(author?.name || '')}</span>${b.image ? `<img src="${esc(b.image)}" alt="" loading="lazy" decoding="async">` : ''}</div>`;
   }
 
   function stars(avg, count) {
@@ -205,7 +207,7 @@
 
     const top = [...all].sort((a, b) => S.avgRating('book', b.id).avg - S.avgRating('book', a.id).avg).slice(0, 6);
     const fresh = [...all].sort((a, b) => b.createdAt - a.createdAt).slice(0, 6);
-    const free = all.filter((b) => b.price === 0 || S.chaptersOf(b.id).some((c) => c.price === 0));
+    const free = all.filter((b) => b.price === 0 || S.chaptersOf(b.id).some((c) => c.price === 0)).sort((a, b) => (a.price === 0 ? -1 : 0) - (b.price === 0 ? -1 : 0) || S.avgRating('book', b.id).count - S.avgRating('book', a.id).count).slice(0, 12);
 
     const hero =
       section === 'kids'
@@ -707,11 +709,14 @@
     const u = S.me();
     const row = (p) => `<li><button class="person-btn ${p.id === u.id ? 'on' : ''}" data-action="do-switch" data-id="${p.id}">${avatar(p, 'sm')}<span><b>${esc(p.name)}</b><small>${p.type === 'child' ? `Young reader · ${esc(S.user(p.parentId)?.name || '')}'s child` : p.isAuthor ? 'Author' : 'Reader'}</small></span></button></li>`;
     const adults = S.users().filter((p) => p.type === 'adult');
+    const readers = adults.filter((p) => !p.isAuthor || S.booksBy(p.id).every((b) => b.section === 'kids'));
+    const writers = adults.filter((p) => !readers.includes(p));
     const kids = S.users().filter((p) => p.type === 'child');
     openModal(
       `<h2>Switch account</h2><p class="muted small">This is a demo, so there are no passwords. Pick any account to see Bookpile as that person.</p>
-      <h3>Grown-ups</h3><ul class="switch-list">${adults.map(row).join('')}</ul>
+      <h3>Grown-ups</h3><ul class="switch-list">${readers.map(row).join('')}</ul>
       <h3>Young readers</h3><ul class="switch-list">${kids.map(row).join('')}</ul>
+      <details><summary>Authors (${writers.length})</summary><ul class="switch-list">${writers.map(row).join('')}</ul></details>
       <details><summary>Create a new account</summary>
         <form class="form">
           <label>Name<input name="name" required maxlength="40"></label>
@@ -970,6 +975,17 @@
       });
     }
   });
+
+  document.addEventListener(
+    'error',
+    (e) => {
+      if (e.target instanceof HTMLImageElement && e.target.parentElement?.classList.contains('cover')) {
+        e.target.parentElement.classList.remove('has-image');
+        e.target.remove();
+      }
+    },
+    true
+  );
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !modalRoot.hidden) closeModal();

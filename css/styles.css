@@ -344,3 +344,5 @@ label.radio input { width: auto; }
 .toast.error { background: var(--danger); color: #fff; }
 .cover-title { overflow-wrap: anywhere; hyphens: auto; }
 .panel .search { display: block; margin-bottom: 12px; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.cover.has-image { background: var(--c); }

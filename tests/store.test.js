@@ -20,9 +20,9 @@ test('children only see the children\'s section', () => {
   fresh('u_leo');
   const me = Store.me();
   assert.ok(Store.visibleBooks(me).every((b) => b.section === 'kids'));
-  assert.strictEqual(Store.canSeeBook(me, Store.book('b_ledger')), false);
-  assert.throws(() => Store.setShelf('b_ledger', 'pile'));
-  assert.throws(() => Store.rate('book', 'b_ledger', 5));
+  assert.strictEqual(Store.canSeeBook(me, Store.book('b_fog')), false);
+  assert.throws(() => Store.setShelf('b_fog', 'pile'));
+  assert.throws(() => Store.rate('book', 'b_fog', 5));
 });
 
 test('adults and children cannot be friends, except the parent link to view', () => {
@@ -55,53 +55,53 @@ test('a child purchase becomes a request the parent approves', () => {
 
 test('buying a chapter grants only that chapter; buying the book grants all', () => {
   fresh('u_tom');
-  assert.strictEqual(Store.ownsChapter('u_tom', 'b_salt_c1'), true); // free chapter
-  assert.strictEqual(Store.ownsChapter('u_tom', 'b_salt_c3'), false);
-  Store.purchase('chapter', 'b_salt_c3');
-  assert.strictEqual(Store.ownsChapter('u_tom', 'b_salt_c3'), true);
-  assert.strictEqual(Store.ownsChapter('u_tom', 'b_salt_c2'), false);
-  Store.purchase('book', 'b_salt');
-  assert.ok(Store.chaptersOf('b_salt').every((c) => Store.ownsChapter('u_tom', c.id)));
-  assert.strictEqual(Store.purchase('book', 'b_salt'), 'owned');
+  assert.strictEqual(Store.ownsChapter('u_tom', 'b_nebula_c1'), true); // free chapter
+  assert.strictEqual(Store.ownsChapter('u_tom', 'b_nebula_c3'), false);
+  Store.purchase('chapter', 'b_nebula_c3');
+  assert.strictEqual(Store.ownsChapter('u_tom', 'b_nebula_c3'), true);
+  assert.strictEqual(Store.ownsChapter('u_tom', 'b_nebula_c2'), false);
+  Store.purchase('book', 'b_nebula');
+  assert.ok(Store.chaptersOf('b_nebula').every((c) => Store.ownsChapter('u_tom', c.id)));
+  assert.strictEqual(Store.purchase('book', 'b_nebula'), 'owned');
 });
 
 test('ratings average across users and toggle off', () => {
   fresh('u_tom');
-  const before = Store.avgRating('book', 'b_salt');
-  Store.rate('book', 'b_salt', 1);
-  const after = Store.avgRating('book', 'b_salt');
+  const before = Store.avgRating('book', 'b_nebula');
+  Store.rate('book', 'b_nebula', 1);
+  const after = Store.avgRating('book', 'b_nebula');
   assert.strictEqual(after.count, before.count + 1);
-  Store.rate('book', 'b_salt', 1);
-  assert.strictEqual(Store.avgRating('book', 'b_salt').count, before.count);
-  Store.rate('chapter', 'b_salt_c1', 4);
-  assert.strictEqual(Store.myRating('u_tom', 'chapter', 'b_salt_c1'), 4);
+  Store.rate('book', 'b_nebula', 1);
+  assert.strictEqual(Store.avgRating('book', 'b_nebula').count, before.count);
+  Store.rate('chapter', 'b_nebula_c1', 4);
+  assert.strictEqual(Store.myRating('u_tom', 'chapter', 'b_nebula_c1'), 4);
 });
 
 test('recommendations only go to allowed people', () => {
   fresh('u_maya');
-  assert.strictEqual(Store.recommend(['u_daniel', 'u_zara', 'u_rui'], 'book', 'b_ledger', 'hi'), 1);
-  assert.strictEqual(Store.inbox('u_daniel')[0].targetId, 'b_ledger');
+  assert.strictEqual(Store.recommend(['u_daniel', 'u_zara', 'u_ellen'], 'book', 'b_fog', 'hi'), 1);
+  assert.strictEqual(Store.inbox('u_daniel')[0].targetId, 'b_fog');
   // adult can send a kids book to own child, not to other children
   assert.strictEqual(Store.recommend(['u_leo', 'u_zara'], 'book', 'k_gran', ''), 1);
-  assert.throws(() => Store.recommend(['u_leo'], 'book', 'b_ledger', ''));
+  assert.throws(() => Store.recommend(['u_leo'], 'book', 'b_fog', ''));
   Store.switchUser('u_leo');
   assert.strictEqual(Store.recommend(['u_zara', 'u_maya'], 'chapter', 'k_moon_c1', 'owls'), 1);
 });
 
 test('friend requests, groups and shelves', () => {
   fresh('u_maya');
-  Store.respondFriendRequest('u_rui', true);
-  assert.strictEqual(Store.friendStatus('u_maya', 'u_rui'), 'friends');
-  const gid = Store.createGroup('Test club', ['u_rui', 'u_ellen' /* not a friend */]);
-  assert.deepStrictEqual(Store.group(gid).members, ['u_maya', 'u_rui']);
-  Store.switchUser('u_rui');
+  Store.respondFriendRequest('u_ellen', true);
+  assert.strictEqual(Store.friendStatus('u_maya', 'u_ellen'), 'friends');
+  const gid = Store.createGroup('Test club', ['u_ellen', 'u_rui' /* not a friend */]);
+  assert.deepStrictEqual(Store.group(gid).members, ['u_maya', 'u_ellen']);
+  Store.switchUser('u_ellen');
   assert.throws(() => Store.addToGroup(gid, 'u_maya'));
-  Store.removeFromGroup(gid, 'u_rui');
+  Store.removeFromGroup(gid, 'u_ellen');
   assert.deepStrictEqual(Store.group(gid).members, ['u_maya']);
-  Store.setShelf('b_ledger', 'pile');
-  Store.setShelf('b_ledger', 'reading');
-  assert.strictEqual(Store.shelfOf('u_rui', 'b_ledger'), 'reading');
-  assert.ok(!Store.lib('u_rui').pile.includes('b_ledger'));
+  Store.setShelf('b_fog', 'pile');
+  Store.setShelf('b_fog', 'reading');
+  assert.strictEqual(Store.shelfOf('u_ellen', 'b_fog'), 'reading');
+  assert.ok(!Store.lib('u_ellen').pile.includes('b_fog'));
 });
 
 test('authors create, price, publish and cannot delete sold work', () => {
@@ -140,8 +140,8 @@ test('a child account cannot publish', () => {
 
 test('EPUB output is a valid zip with mimetype first and stored', async () => {
   fresh();
-  const b = Store.book('b_ledger');
-  const blob = Epub.build({ id: b.id, title: b.title, author: 'Ellen Marsh & co <test>' }, Store.chaptersOf(b.id));
+  const b = Store.book('b_fog');
+  const blob = Epub.build({ id: b.id, title: b.title, author: 'L. Blake & co <test>' }, Store.chaptersOf(b.id));
   const buf = Buffer.from(await blob.arrayBuffer());
   assert.strictEqual(buf.readUInt32LE(0), 0x04034b50);
   assert.strictEqual(buf.readUInt16LE(8), 0); // stored

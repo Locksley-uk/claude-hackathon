@@ -17,7 +17,7 @@ Then visit http://localhost:8000. Use **Switch** in the header to see the site a
 | Try it as | To see |
 |---|---|
 | Maya Okafor | A reader with friends, groups, a recommendation inbox and a request from her child |
-| Ellen Marsh, Rui Costa or Hana Mori | The author dashboard, with sales and books |
+| An author such as L. Blake, A. Vance or Hana Mori (under **Authors** in the switcher) | The author dashboard, with sales and books |
 | Leo, Zara or Sam | A child's account, which shows only the children's section |
 
 ## Features
@@ -54,6 +54,18 @@ Adults can browse the children's section from the **Children's** tab.
 | `js/epub.js` | EPUB and plain-text file builder, with a small zip writer |
 | `js/app.js` | Routing, pages, modals and event handling |
 | `tests/store.test.js` | Tests for the rules and the EPUB output |
+| `tools/crop_covers.py` | Cuts the book covers out of the cover sheet into `img/covers/` |
+| `img/covers/` | One cover image per adult book, named after the book's ID |
+
+## Book covers
+
+Each adult book shows the cover image at `img/covers/<book id>.jpg`, for example `img/covers/b_fog.jpg`. Until that file exists, the site draws a plain coloured cover with the title instead. The covers come from one sheet of 65 covers (5 rows by 13 columns). Each book's position on the sheet is its `grid` value in `js/seed.js`. To cut them out (needs Python with Pillow):
+
+```bash
+python3 tools/crop_covers.py path/to/cover-sheet.jpg
+```
+
+The four children's books keep their drawn covers.
 
 Run the tests with Node 18 or later:
 
@@ -63,4 +75,4 @@ node --test tests/*.test.js
 
 ## Limitations
 
-This is a prototype. Everything is saved in the browser's `localStorage`, so data is per browser and there is no real sign-in. Checkout is simulated and takes no payment. All people, books and text are fictional demo data. A real launch would need a backend with accounts, payments, file storage, parental consent and moderation.
+This is a prototype. Everything is saved in the browser's `localStorage`, so data is per browser and there is no real sign-in. Checkout is simulated and takes no payment. All people, books and text are fictional demo data, except the biography *FDR's Shadow*, which describes real events in Franklin D. Roosevelt's life. A real launch would need a backend with accounts, payments, file storage, parental consent and moderation.
