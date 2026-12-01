@@ -1,0 +1,229 @@
+<title>Escapement Colour Schemes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one band per scheme. Left: the story, swatches and contrast checks. Right: a live slice of the marketplace painted in that scheme. The page itself stays neutral so the schemes carry the colour. */
+:root{
+  --bg:#ECEDEE; --ink:#15181B; --muted:#5D636A; --rule:#CDD1D5; --chip:#FFFFFF;
+  --f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121416;--ink:#E7E9EB;--muted:#949BA2;--rule:#2B3035;--chip:#1C1F22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121416;--ink:#E7E9EB;--muted:#949BA2;--rule:#2B3035;--chip:#1C1F22;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.label{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+header.top{padding-block:40px 28px;border-bottom:1px solid var(--ink)}
+header.top h1{font-size:clamp(44px,8vw,104px);margin-top:10px}
+header.top p{max-width:62ch;color:var(--muted);margin:16px 0 0;font-size:16px}
+.controls{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+.scheme{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;padding-block:44px;border-bottom:1px solid var(--rule)}
+.scheme h2{font-size:clamp(40px,6vw,68px)}
+.tagline{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.story{margin:16px 0 0;max-width:56ch}
+.story b{font-weight:600}
+.fits{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}
+
+.sw-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}
+.sw{display:flex;flex-direction:column;gap:6px;min-width:0;text-align:left}
+.sw i{display:block;aspect-ratio:1/1.15;max-width:100%;border:1px solid var(--rule)}
+.sw span{font-family:var(--f-mono);font-size:10px;line-height:1.3;color:var(--muted);overflow-wrap:anywhere}
+.sw b{display:block;font-family:var(--f-body);font-size:11.5px;font-weight:600;color:var(--ink)}
+.sw:hover i{outline:2px solid var(--ink);outline-offset:1px}
+
+.checks{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;font-size:13px}
+.checks div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:5px}
+.checks em{font-style:normal;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.pass{color:var(--ink)} .pass::after{content:" AA";font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+.aaa::after{content:" AAA"}
+.copy{margin-top:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);padding:8px 14px}
+
+/* preview: every colour comes from the scheme's own variables set on .pv */
+.pv{--g:#fff;--s:#fff;--i:#000;--m:#555;--r:#ccc;--a:#00f;--x:#f00;
+  background:var(--g);color:var(--i);border:1px solid var(--rule);min-width:0;overflow:hidden;align-self:start;transition:background .3s,color .3s}
+.pv-bar{display:flex;align-items:center;gap:18px;padding:12px 16px;border-bottom:1px solid var(--i);flex-wrap:wrap}
+.pv-logo{font-family:var(--f-display);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:19px;display:flex;align-items:center;gap:7px}
+.pv-logo i{width:11px;height:11px;border-radius:50%;background:var(--a)}
+.pv-tabs{display:flex;gap:14px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
+.pv-tabs .on{color:var(--i);border-bottom:2px solid var(--a);padding-bottom:2px}
+.pv-body{padding:20px 16px 18px}
+.pv-hero{font-family:var(--f-display);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:clamp(30px,4.4vw,48px);line-height:.95}
+.pv-hero span{color:var(--a)}
+.pv-sub{color:var(--m);font-size:13.5px;margin:10px 0 0}
+.pv-ticker{margin-top:14px;border-block:1px solid var(--r);padding-block:7px;font-size:12px;display:flex;gap:18px;overflow:hidden;white-space:nowrap}
+.pv-ticker a{color:var(--a);font-weight:600;text-decoration:none}
+.pv-ticker time{font-family:var(--f-mono);font-size:10px;color:var(--m);margin-right:4px}
+.pv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.pv-card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pv-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.pv-card h4{margin:0;font-family:var(--f-display);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:16px;line-height:1}
+.pv-line{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--m);font-family:var(--f-mono)}
+.pv-line b{color:var(--i);font-weight:500}
+.pv-line b.saved::before{content:"● ";color:var(--x)}
+.avs{display:flex}
+.avs u{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1.5px var(--g);margin-left:-4px;display:block}
+.avs u:first-child{margin-left:0}
+.pv-panel{margin-top:16px;background:var(--s);border:1px solid var(--r);padding:14px;display:grid;gap:10px}
+.pv-panel .q{font-size:13px}
+.pv-panel .q strong{display:block;font-size:12.5px}
+.pv-panel .q span{color:var(--m)}
+.pv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.pv-btn{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border:1.5px solid var(--a);background:var(--a);color:var(--g)}
+.pv-btn.ghost{background:transparent;color:var(--i);border-color:var(--i)}
+.pv-tag{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--a);border:1px solid var(--a);padding:1px 5px;justify-self:start}
+.pv-note{font-size:11.5px;color:var(--x);padding-left:12px;position:relative}
+.pv-note::before{content:"";position:absolute;left:0;top:.45em;width:6px;height:6px;border-radius:50%;background:var(--x)}
+
+.compare{padding-block:44px}
+.compare h2{font-size:40px;margin-bottom:16px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td:first-child{font-weight:600;width:170px}
+footer{color:var(--muted);font-family:var(--f-mono);font-size:12px;padding-block:0 36px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;font-family:var(--f-mono);font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+@media (max-width:860px){
+  .scheme{grid-template-columns:minmax(0,1fr)}
+  .sw-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-grid .pv-card:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top wrap">
+  <span class="label">Escapement · brand colour</span>
+  <h1>Three colour schemes</h1>
+  <p>Each scheme takes its colours from a material inside a mechanical watch. Each one comes with a light and a dark version, contrast checks, and a slice of the marketplace painted in it.</p>
+  <div class="controls">
+    <span class="label">Preview in</span>
+    <div class="seg" role="group" aria-label="Preview mode">
+      <button id="mLight" data-mode="light" aria-pressed="true">Light</button>
+      <button id="mDark" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="schemes"></main>
+
+<section class="compare wrap" aria-labelledby="cmpH">
+  <h2 id="cmpH">Side by side</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Blued Steel</th><th>Gilt Movement</th><th>Salmon Dial</th></tr></thead>
+      <tbody>
+        <tr><td>Feels like</td><td>Precise, technical, calm</td><td>Warm, crafted, rooted in tradition</td><td>Contemporary, confident, a little fashion-led</td></tr>
+        <tr><td>Best at</td><td>Trust and clarity. Makes the specs and the draw feel fair.</td><td>The people side: collections, profiles, the maker's note.</td><td>Standing apart from the black-and-gold look of big luxury brands.</td></tr>
+        <tr><td>Risk</td><td>Could read as a fintech or software brand if the type gets too plain.</td><td>Brass and dark brown can tip into generic "heritage luxury".</td><td>Salmon dials are a current trend and may date faster than the others.</td></tr>
+        <tr><td>Signal colour</td><td>Ruby, for saves and the psychology notes</td><td>Ruby, the same jewel red</td><td>Patina teal, from aged bronze</td></tr>
+        <tr><td>With the photos</td><td>Lets steel watches look brighter. Gold cases stand out more.</td><td>Flatters gold and rose-gold cases. Steel can look cool against it.</td><td>Neutral graphite lets every case metal read truthfully.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="wrap">Contrast is measured with the WCAG 2.1 formula. AA needs 4.5:1 for body text; AAA needs 7:1. Watch photos are the placeholders from the Escapement prototype.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const ROLES=[["g","Ground","Page background"],["s","Surface","Panels and cards"],["i","Ink","Text and rules"],["m","Muted","Secondary text"],["r","Rule","Hairlines"],["a","Accent","Brand colour, buttons, links"],["x","Signal","Saves, notes, alerts"]];
+const SCHEMES=[
+  {id:"blued",name:"Blued Steel",tag:"Cool · precise · technical",
+   story:"Watchmakers heat steel screws and hands until they turn this blue, at about 290°C. It is one of the clearest signs that a part was finished by hand. Polished steel greys make up the neutrals, and the red of a synthetic ruby bearing is kept for the small signals: a saved piece, a psychology note.",
+   fits:["Reads as trustworthy, which helps the draw feel fair","Works with steel watches, most of the catalogue","Ruby gives saves a warm spark without competing with the blue"],
+   light:{g:"#EEF1F5",s:"#FFFFFF",i:"#0F1729",m:"#56617A",r:"#CBD3DF",a:"#2C44A8",x:"#A0182F"},
+   dark:{g:"#0B1020",s:"#131A2E",i:"#E6EBF5",m:"#93A0BC",r:"#263049",a:"#8EA2F0",x:"#E86A7D"}},
+  {id:"gilt",name:"Gilt Movement",tag:"Warm · crafted · traditional",
+   story:"Turn a traditional watch over and you see frosted gilt bridges set with red jewels. This scheme uses that view: brass for the brand colour, ruby for signals, and a stone ground with the warmth of a workshop bench. It suits a marketplace built around people and their stories.",
+   fits:["Warmth suits collections, profiles and the maker's note","Gold and rose-gold cases look at home","Dark mode feels like a lit display case"],
+   light:{g:"#EDEAE4",s:"#F8F6F2",i:"#231A12",m:"#6A5B4A",r:"#D6CEC1",a:"#8A5E14",x:"#A3122E"},
+   dark:{g:"#17120D",s:"#221A13",i:"#EFE6D6",m:"#A8977F",r:"#3A2E22",a:"#D9A94F",x:"#E8687C"}},
+  {id:"salmon",name:"Salmon Dial",tag:"Contemporary · confident · distinct",
+   story:"Copper-toned salmon dials have become a calling card of small independent makers. Here salmon is the brand colour against graphite, the grey of an unplated movement plate. The signal is the teal patina that bronze cases grow over years of wear.",
+   fits:["Clearly different from the black and gold of big luxury brands","Graphite lets steel, gold and bronze cases all read truthfully","The patina teal hints at watches that change with their owner"],
+   light:{g:"#F2ECE9",s:"#FFFFFF",i:"#1D2124",m:"#61676C",r:"#DDD3CE",a:"#A3442A",x:"#2C6A65"},
+   dark:{g:"#141618",s:"#1E2124",i:"#ECE7E4",m:"#9CA2A7",r:"#30353A",a:"#E9A089",x:"#72BDB3"}},
+];
+let mode="light";
+
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+const grade=r=>r>=7?"pass aaa":r>=4.5?"pass":"";
+
+function preview(p){
+  const avs=c=>`<span class="avs">${c.map(x=>`<u style="background:${x}"></u>`).join("")}</span>`;
+  return `<div class="pv-bar"><span class="pv-logo"><i></i>Escapement</span><span class="pv-tabs"><span class="on">Market</span><span>Collectors</span><span>Your path</span><span>Sell</span></span></div>
+  <div class="pv-body">
+    <div class="pv-hero">Wanted <span>first</span><br>by people you admire</div>
+    <p class="pv-sub">See who wants each piece, and why, before you see the price.</p>
+    <div class="pv-ticker"><span><time>2h</time><b>Ines Calloway</b> saved <a>Régulateur I</a></span><span><time>2d</time><b>Mira K.</b> saved <a>Field 36</a></span></div>
+    <div class="pv-grid">
+      <div class="pv-card"><img src="img/halden.jpg" alt="Régulateur I"><h4>Régulateur I</h4><div class="pv-line">${avs(["#7A4E8C","#3D7A5A","#2F6E8F"])}<b class="saved">$14,800</b></div></div>
+      <div class="pv-card"><img src="img/vitek.jpg" alt="Field 36"><h4>Field 36</h4><div class="pv-line">${avs(["#3D7A5A","#8A6D2E"])}<b>$3,200</b></div></div>
+      <div class="pv-card"><img src="img/oyelaran.jpg" alt="Lagos Moonphase"><h4>Lagos Moonphase</h4><div class="pv-line">${avs(["#2F6E8F"])}<b>$9,600</b></div></div>
+    </div>
+    <div class="pv-panel">
+      <span class="pv-tag">Draw open · 12 of 30</span>
+      <div class="q"><strong>Ines Calloway</strong><span>"The finishing under the bridge beats pieces at four times the price."</span></div>
+      <div class="pv-btns"><span class="pv-btn">Join the draw</span><span class="pv-btn ghost">Save</span></div>
+      <div class="pv-note">Girard, the trail. Seeing who wants it, and why, lets you judge your own desire.</div>
+    </div>
+  </div>`;
+}
+
+function render(){
+  $("#schemes").innerHTML=SCHEMES.map(sc=>{
+    const p=sc[mode];
+    const vars=Object.entries(p).map(([k,v])=>`--${k}:${v}`).join(";");
+    const chk=[["Ink on ground",p.i,p.g],["Muted on ground",p.m,p.g],["Accent on ground",p.a,p.g],["Button text",p.g,p.a],["Signal on ground",p.x,p.g],["Ink on surface",p.i,p.s]];
+    return `<section class="scheme" aria-labelledby="h-${sc.id}">
+      <div style="min-width:0">
+        <h2 id="h-${sc.id}">${sc.name}</h2>
+        <div class="tagline">${sc.tag}</div>
+        <p class="story">${sc.story}</p>
+        <ul class="fits">${sc.fits.map(f=>`<li>${f}</li>`).join("")}</ul>
+        <div class="sw-grid">${ROLES.map(([k,n,d])=>`<button class="sw" data-hex="${p[k]}" title="${d}. Click to copy ${p[k]}"><i style="background:${p[k]}"></i><span><b>${n}</b>${p[k]}</span></button>`).join("")}</div>
+        <div class="checks">${chk.map(([n,f,b])=>{const r=ratio(f,b);return `<div><span>${n}</span><em class="${grade(r)}">${r.toFixed(1)}:1</em></div>`;}).join("")}</div>
+        <button class="copy" data-copy="${sc.id}">Copy CSS tokens</button>
+      </div>
+      <div class="pv" style="${vars}" aria-label="${sc.name} preview, ${mode} mode">${preview(p)}</div>
+    </section>`;}).join("");
+}
+
+function css(sc){
+  const block=p=>ROLES.map(([k,n])=>`  --${n.toLowerCase()}: ${p[k]};`).join("\n");
+  return `/* Escapement · ${sc.name} */\n:root {\n${block(sc.light)}\n}\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n${block(sc.dark).replace(/^/gm,"  ")}\n    color-scheme: dark;\n  }\n}\n:root[data-theme="dark"] {\n${block(sc.dark)}\n  color-scheme: dark;\n}`;
+}
+function $(s){return document.querySelector(s);}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1600);}
+function copy(text,msg){
+  const done=()=>toast(msg);
+  try{navigator.clipboard.writeText(text).then(done,fallback);}catch(e){fallback();}
+  function fallback(){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("Copy blocked. Select the text by hand.");}ta.remove();}
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.mode){mode=t.dataset.mode;document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b===t));render();}
+  else if(t.dataset.hex)copy(t.dataset.hex,`Copied ${t.dataset.hex}`);
+  else if(t.dataset.copy)copy(css(SCHEMES.find(s=>s.id===t.dataset.copy)),"CSS tokens copied");
+});
+try{const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";if(dark){mode="dark";$("#mDark").setAttribute("aria-pressed","true");$("#mLight").setAttribute("aria-pressed","false");}}catch(e){}
+render();
+})();
+</script>
