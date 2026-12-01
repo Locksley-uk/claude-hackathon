@@ -4,6 +4,10 @@ A prototype reading platform for adults and children. Readers can buy and downlo
 
 It is a static site with no build step and no dependencies: plain HTML, CSS and JavaScript.
 
+## Brand
+
+Bookpile uses the **Lamplight** brand: a crescent moon cradling an open book, dusk blue and honey colours, Cormorant Garamond italic for headings and Karla for text. The children's section uses Lamplight's bedtime palette of moon-haze lavender and apricot, with upright Karla headings. The site follows the reader's light or dark setting. `brand.html` shows all three brand directions that were considered.
+
 ## Run it
 
 Open `index.html` in a browser, or serve the folder:

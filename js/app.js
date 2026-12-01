@@ -171,7 +171,7 @@
       .map(([p, label, n]) => `<a href="#/${p}" class="${page === p || (p === 'kids' && kids && !child && ['book', 'read', 'kids'].includes(page)) ? 'active' : ''}">${label}${n ? ` <b class="badge">${n}</b>` : ''}</a>`)
       .join('');
     return `<div class="bar">
-      <a class="brand" href="#/"><span class="logo" aria-hidden="true"></span>Bookpile${child || kids ? '<em>Kids</em>' : ''}</a>
+      <a class="brand" href="#/"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mark"/></svg></span>Bookpile${child || kids ? '<em>Kids</em>' : ''}</a>
       <nav aria-label="Main">${nav}</nav>
       <div class="me">
         <a href="#/profile/${u.id}" class="me-link" title="Your profile">${avatar(u, 'sm')}<span class="me-name">${esc(u.name)}</span></a>
@@ -211,9 +211,9 @@
 
     const hero =
       section === 'kids'
-        ? `<section class="hero kids-hero"><h1>${child ? `Hi ${esc(u.name)}! What shall we read?` : "Children's section"}</h1>
+        ? `<section class="hero kids-hero">${heroMark}<h1>${child ? `Hi ${esc(u.name)}! What shall we read?` : "Children's section"}</h1>
            <p>${child ? 'Pick a book, read a chapter, and tell your friends what you liked.' : "Books for young readers, kept separate from the main section. Children's accounts can only see this section, and can only make friends with other young readers."}</p></section>`
-        : `<section class="hero"><h1>Find your next book, a chapter at a time</h1>
+        : `<section class="hero">${heroMark}<h1>One more chapter?</h1>
            <p>Buy a whole book or just the chapter you want. Download it as an ebook, rate it, and see what your friends have in their pile.</p></section>`;
 
     return `${hero}
@@ -233,6 +233,7 @@
       <section><h2>New</h2>${grid(fresh)}</section>
       <section><h2>Free to start</h2><p class="muted">Free books, or books with a free first chapter.</p>${grid(free)}</section>`;
   }
+  const heroMark = '<svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>';
   function catalogResults(section) {
     const q = ui.q[section].trim().toLowerCase();
     const g = ui.genre[section];
